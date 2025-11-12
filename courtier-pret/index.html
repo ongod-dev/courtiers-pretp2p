@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agence de Prêts Personnels - Services aux Particuliers</title>
+    <style>
+        /* CSS intégré pour simplicité */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        /* Professional header */
+            header {
+                background-color: #ffffff;
+                color: #222;
+                padding: 0.75rem 1rem;
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+            }
+
+            .header-container {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                text-decoration: none;
+                color: inherit;
+            }
+
+            .brand .logo {
+                width: 48px;
+                height: 48px;
+                background: linear-gradient(135deg,#007bff,#00b4ff);
+                color: white;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 10px;
+                font-weight: 700;
+                box-shadow: 0 6px 18px rgba(0,123,255,0.12);
+            }
+
+            nav {
+                flex: 1 1 auto;
+            }
+
+            nav ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                display: flex;
+                gap: 1.25rem;
+                justify-content: center;
+                align-items: center;
+            }
+
+            nav a {
+                color: #334155;
+                text-decoration: none;
+                font-weight: 600;
+                padding: 0.4rem 0.5rem;
+                border-radius: 6px;
+            }
+
+            nav a:hover {
+                background-color: rgba(2,6,23,0.04);
+            }
+
+            .header-actions {
+                display: flex;
+                gap: 0.75rem;
+                align-items: center;
+            }
+
+            .btn-cta {
+                background: linear-gradient(90deg,#007bff,#0062d6);
+                color: white;
+                padding: 0.35rem 0.7rem;
+                border-radius: 8px;
+                border: none;
+                cursor: pointer;
+                font-weight: 600;
+                font-size: 0.95rem;
+                box-shadow: 0 8px 22px rgba(2,78,255,0.12);
+                text-decoration: none;
+            }
+
+            .btn-ghost {
+                background: transparent;
+                color: #334155;
+                border: 1px solid rgba(51,65,85,0.08);
+                padding: 0.45rem 0.75rem;
+                border-radius: 8px;
+                cursor: pointer;
+                font-weight: 600;
+            }
+
+            @media (max-width: 800px) {
+                nav ul { display: none; }
+                .header-container { padding: 0 0.5rem; }
+            }
+        /* Hero amélioré : image plus grande et bouton plus visible */
+        .hero {
+            position: relative;
+            min-height: 55vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            padding: 2rem 1rem;
+        }
+        .hero .hero-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            width: 100%;
+            max-width: 1100px;
+        }
+        .hero img {
+            width: 100%;
+            max-width: 1000px;
+            height: auto;
+            max-height: 70vh;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .hero h1 {
+            font-size: 3rem;
+        }
+        section {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+        .service-item {
+            background-color: #f4f4f4;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .service-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        /* Image de service en cover (recadrage propre) */
+        .service-img--cover {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            border-radius: 8px;
+        }
+
+        /* Larger service thumbnails on wider screens */
+        @media (min-width: 900px) {
+            .service-img--cover { height: 240px; }
+        }
+        @media (min-width: 1200px) {
+            .service-img--cover { height: 300px; }
+        }
+        footer {
+            background-color: #007bff;
+            color: #00C897;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.85rem;
+        }
+        /* Boutons généraux */
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        /* Bouton hero plus grand et élégant */
+        .hero button {
+            padding: 0.9rem 1.6rem;
+            font-size: 1.15rem;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+        .hero button:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
+
+        /* Bouton d'envoi du formulaire (contact) agrandi */
+        #contact button[type="submit"] {
+            padding: 0.9rem 1.6rem;
+            font-size: 1.05rem;
+            border-radius: 8px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+        }
+
+        /* Hero image larger and centered, with elegant button */
+        .hero {
+            position: relative;
+            min-height: 55vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            padding: 2rem 1rem;
+        }
+        .hero .hero-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            width: 100%;
+            max-width: 1100px;
+        }
+        .hero img {
+            width: 100%;
+            max-width: 1000px;
+            height: auto;
+            max-height: 70vh;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .hero h1 {
+            font-size: 3rem;
+        }
+        .hero button {
+            padding: 0.9rem 1.6rem;
+            font-size: 1.15rem;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+        .hero button:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
+
+        /* Légers ajustements pour les boutons des services */
+        .service-item button { padding: 0.6rem 1rem; font-size: 1rem; border-radius: 8px; }
+
+    /* Remove default image borders/outlines (prevents blue focus ring) */
+    img { border: none; outline: none; }
+    img:focus { outline: none; }
+    /* Specific reset for hero image (photo7) */
+    #hero-img { border: none !important; outline: none !important; }
+    #hero-img:focus { outline: none !important; }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero img { max-height: 45vh; }
+            .hero { min-height: 40vh; padding: 1rem; }
+            .hero button, #contact button[type="submit"] { width: 100%; font-size: 1.05rem; padding: 0.9rem; }
+        }
+        /* Secteurs: grille responsive */
+        .secteurs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        .secteur-item {
+            background: linear-gradient(180deg, #ffffff, #f7fafc);
+            border: 1px solid rgba(15,23,42,0.04);
+            padding: 0.9rem 1rem;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 700;
+            color: #0f172a;
+            box-shadow: 0 6px 18px rgba(2,6,23,0.03);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="#" class="brand" aria-label="Agence de Prêts - Accueil">
+                <span class="logo" aria-hidden="true">AP</span>
+                <span class="brand-text">
+                    <strong>Agence Prêts</strong>
+                    <div style="font-size:0.85rem;color:#6b7280;">Services aux Particuliers</div>
+                </span>
+            </a>
+
+            <nav aria-label="Navigation principale">
+                <ul>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#services">Nos Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" href="d.html">Nous Contacter</button>
+                <a class="btn-cta" href="d.html">Demander une Simulation</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <img id="hero-img" src="photo7.jpeg" alt="Photo agence - prêt personnel">
+        </div>
+    </section>
+
+    <!-- Secteurs: titre + liste responsive -->
+    
+
+    <section id="about">
+        <h2>À propos de Nous</h2>
+        <p>Notre agence est dédiée aux particuliers cherchant des solutions de financement adaptées. Avec des années d'expérience, nous proposons des prêts immobiliers pour votre maison idéale, des prêts auto-moto pour vos véhicules, et des prêts personnels pour vos projets personnels. Nous nous engageons à offrir des taux compétitifs et un accompagnement personnalisé.</p>
+    </section>
+
+    <section id="services">
+        <h2>Nos Services</h2>
+        <div class="services-grid">
+            <div class="service-item">
+                <img src="photo3.jpeg" alt="Prêt Immobilier" class="service-img--cover">
+                <h3>Prêt Immobilier</h3>
+                <p>Devenir propriétaire et habiter son logement. Investir dans l’immobilier pour préparer sa retraite ou pour disposer de revenus complémentaires COURTAGE FINANCIER est là pour ne rien laisser au hasard (financement sur-mesure, mensualités adaptées et souples …) et met à votre disposition un prêt immobilier allant jusqu'à 7.000.000'00 – La durée minimale et maximale de la période de remboursement est de 5 à 30 ans – Le taux annuel effectif global (TAEG) 2%</p>
+                <button href="d.html">commencer</button>
+            </div>
+            <div class="service-item">
+                <img src="photo5.jpeg" alt="Prêt Auto-Moto" class="service-img--cover">
+                <h3>Prêt Auto-Moto</h3>
+                <p>Vous avez envie de financer votre futur véhicule personnel : auto, moto, scooter, caravane, bateau, vélo électrique...
+par un crédit auto ou un crédit moto ? 
+Bénéficiez d'un prêt Auto-Moto  allant allant de 15000€ à 500.000€ avec un  taux annuel effectif global (TAEG) maximal 2% l'ans
+Sur une durée de remboursement allant de 5 ans à 30 ans </p>
+                <button href="d.html">commencer</button>
+            </div>
+            <div class="service-item">
+                <img src="photo6.jpg" alt="Prêt Personnel" class="service-img--cover">
+                <h3>Prêt Personnel</h3>
+<p>Offre de Prêt Personnel réservée aux particuliers (hors projets professionnels, immobiliers)d'un montant de 15 000€ à 600 000€ et d'une durée de 5 ans à 30 ANS.sans justificatif de projet au TAEG fixe de 2%.</p>
+                <button href="d.html">commencer</button>
+            </div>
+        </div>
+    </section>
+    <section id="secteurs">
+        <h2>Secteurs</h2>
+        <p>Nous intervenons sur une large gamme de secteurs pour répondre à vos besoins spécifiques.</p>
+        <div class="secteurs-grid">
+            <div class="secteur-item">Immobilier</div>
+            <div class="secteur-item">Auto & Moto</div>
+            <div class="secteur-item">Prêt Personnel</div>
+            <div class="secteur-item">Entreprises</div>
+            <div class="secteur-item">Agricole</div>
+            <div class="secteur-item">Santé</div>
+            <div class="secteur-item">Éducation</div>
+            <div class="secteur-item">Loisirs</div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contactez-Nous</h2>
+        <p>Prêt à réaliser votre projet ? Contactez notre équipe pour une consultation gratuite.</p>
+        <p>Email: contact@agenceprets.fr | Téléphone: +33 1 23 45 67 89 | Adresse: 123 Rue des Finances, Paris, France</p>
+        <form action="#" method="post">
+            <label for="name">Nom:</label><br>
+            <input type="text" id="name" name="name" required><br><br>
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" required><br><br>
+            <label for="message">Message:</label><br>
+            <textarea id="message" name="message" rows="4" required></textarea><br><br>
+            <button type="submit">Envoyer</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Agence de Services Prêt Personnel. 2000 Courtage Finance . Tous droits réservés / Mentions légales  >>> Tous droits réservés.</p>
+    </footer>
+</body>
+</html>
